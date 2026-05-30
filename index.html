@@ -150,7 +150,7 @@
             box-shadow: 0 8px 18px rgba(26,58,68,0.25);
         }
 
-        /* Hero Section - Layout Flexível com ordem responsiva */
+        /* Hero Section */
         .hero-light {
             display: flex;
             flex-wrap: wrap;
@@ -159,9 +159,7 @@
             align-items: center;
             background: linear-gradient(125deg, #FFFFFF 0%, #FEF7EE 100%);
         }
-        .hero-content { 
-            flex: 1.2; 
-        }
+        .hero-content { flex: 1.2; }
         .hero-content .tag {
             background: rgba(226, 184, 122, 0.2);
             display: inline-block;
@@ -172,7 +170,6 @@
             font-size: 0.7rem;
             letter-spacing: 1px;
             margin-bottom: 1.2rem;
-            backdrop-filter: blur(4px);
         }
         .hero-content h2 {
             font-size: 3rem;
@@ -281,9 +278,7 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.5s;
         }
-        .hero-image:hover img { transform: scale(1.02); }
 
         /* Especialidades */
         .specialties {
@@ -348,11 +343,6 @@
             transition: 0.3s;
             display: flex;
             flex-direction: column;
-        }
-        .testimonial-card-carousel:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-md);
-            border-color: var(--accent-gold);
         }
         .quote-icon { color: var(--accent-gold); font-size: 2rem; opacity: 0.4; margin-bottom: 1rem; }
         .testimonial-text { font-size: 0.9rem; font-weight: 500; margin-bottom: 1.2rem; line-height: 1.5; flex: 1; }
@@ -453,7 +443,7 @@
         }
         .float-wpp a:hover { transform: scale(1.1); background: #1DAE54; }
 
-        /* Popup WhatsApp */
+        /* Popup WhatsApp - Mensagem Padrão */
         .whatsapp-popup {
             position: fixed;
             bottom: 105px;
@@ -466,6 +456,10 @@
             overflow: hidden;
             animation: slideUp 0.4s ease-out;
             border: 1px solid rgba(226,184,122,0.3);
+            display: none; /* Inicialmente escondido */
+        }
+        .whatsapp-popup.show {
+            display: block;
         }
         @keyframes slideUp {
             from { opacity: 0; transform: translateY(40px); }
@@ -522,9 +516,8 @@
             text-align: center;
             flex: 1;
         }
-        .hidden-popup { display: none; }
 
-        /* ===== RESPONSIVIDADE PERFEITA PARA CELULAR ===== */
+        /* Responsividade */
         @media (max-width: 880px) {
             .container { margin: 0; border-radius: 0; }
             .hero-light, .specialties, .testimonials, .about-cta { padding: 1.8rem; }
@@ -538,80 +531,26 @@
             .trust-item { font-size: 0.7rem; }
             .btn-whatsapp, .btn-secondary { padding: 0.7rem 1.3rem; font-size: 0.85rem; }
             
-            /* Para celular: a imagem fica abaixo do conteúdo e do botão */
             .hero-light {
                 flex-direction: column;
                 gap: 2rem;
             }
-            .hero-content {
-                order: 1;
-                width: 100%;
-            }
-            .hero-image {
-                order: 2;
-                width: 100%;
-                min-height: 280px;
-                max-width: 100%;
-                margin: 0 auto;
-            }
-            .hero-image img {
-                width: 100%;
-                height: auto;
-                max-height: 350px;
-                object-fit: cover;
-                object-position: center top;
-            }
-            .btn-group {
-                justify-content: center;
-            }
-            .trust-badge {
-                justify-content: center;
-            }
-            .hero-content .tag {
-                display: inline-block;
-                text-align: center;
-                width: auto;
-                margin-left: auto;
-                margin-right: auto;
-            }
-            .hero-content h2, .hero-content p {
-                text-align: center;
-            }
-            .hero-content p {
-                max-width: 100%;
-            }
-            .btn-whatsapp, .btn-secondary {
-                justify-content: center;
-            }
+            .hero-content { order: 1; width: 100%; }
+            .hero-image { order: 2; width: 100%; min-height: 280px; max-width: 100%; margin: 0 auto; }
+            .hero-image img { width: 100%; height: auto; max-height: 350px; object-fit: cover; object-position: center top; }
+            .btn-group { justify-content: center; }
+            .trust-badge { justify-content: center; }
+            .hero-content .tag { display: inline-block; text-align: center; width: auto; margin-left: auto; margin-right: auto; }
+            .hero-content h2, .hero-content p { text-align: center; }
+            .hero-content p { max-width: 100%; }
         }
         
         @media (max-width: 480px) {
             .hero-light { gap: 1.5rem; padding: 1.5rem; }
             .hero-content h2 { font-size: 1.7rem; text-align: center; }
-            .hero-content p { font-size: 0.9rem; text-align: center; }
-            .trust-badge { gap: 0.8rem; justify-content: center; }
-            .cards-flex { gap: 1rem; }
-            .card-soft { padding: 1.2rem; }
             .hero-image { min-height: 240px; border-radius: 28px; }
             .hero-image img { object-fit: contain; max-height: 260px; background: #E8EDEB; }
             .section-title h3 { font-size: 1.6rem; }
-            .cta-card h4 { font-size: 1.3rem; }
-            .bio h4 { font-size: 1.3rem; }
-        }
-        
-        /* Ajuste fino para telas muito pequenas */
-        @media (max-width: 380px) {
-            .hero-image img {
-                object-fit: contain;
-                max-height: 220px;
-            }
-            .btn-whatsapp, .btn-secondary {
-                padding: 0.6rem 1rem;
-                font-size: 0.75rem;
-            }
-            .trust-item {
-                font-size: 0.65rem;
-            }
         }
     </style>
 </head>
@@ -621,7 +560,7 @@
     <!-- Top Bar -->
     <div class="info-bar">
         <span><i class="fas fa-map-marker-alt"></i> Caruaru/PE · <i class="fas fa-video"></i> Online Brasil</span>
-        <span><i class="fab fa-whatsapp"></i> <a href="https://wa.me/558182424862">(81) 8242-4862</a> · <i class="far fa-clock"></i> Horário Flexível</span>
+        <span class="contact-info"><i class="fab fa-whatsapp"></i> <a href="#" id="whatsappPhoneLink" class="whatsapp-link">(81) 8242-4862</a> · <i class="far fa-clock"></i> Horário Flexível</span>
     </div>
 
     <!-- Header -->
@@ -635,11 +574,11 @@
         </div>
         <div class="nav-buttons">
             <a href="https://www.instagram.com/dra.taniaarruda" class="btn-nav" target="_blank"><i class="fab fa-instagram"></i> Conteúdo</a>
-            <a href="https://wa.me/558182424862" class="btn-nav btn-nav-primary"><i class="fab fa-whatsapp"></i> Agendar</a>
+            <a href="#" id="navWhatsAppLink" class="btn-nav btn-nav-primary whatsapp-link"><i class="fab fa-whatsapp"></i> Agendar</a>
         </div>
     </div>
 
-    <!-- Hero Section - Imagem ficará abaixo do conteúdo em celulares -->
+    <!-- Hero Section -->
     <div class="hero-light">
         <div class="hero-content">
             <div class="tag"><i class="fas fa-feather-alt"></i> Cuidado que transforma · Sigilo absoluto</div>
@@ -651,7 +590,7 @@
                 <div class="trust-item"><i class="fas fa-calendar-check"></i> Agendamento ágil</div>
             </div>
             <div class="btn-group">
-                <a href="https://wa.me/558182424862?text=Olá%20Dra.%20Tânia,%20quero%20cuidar%20da%20minha%20saúde%20mental%20e%20agendar%20minha%20consulta." class="btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> Agende sua consulta</a>
+                <a href="#" id="heroWhatsAppLink" class="btn-whatsapp whatsapp-link"><i class="fab fa-whatsapp"></i> Agende sua consulta</a>
                 <a href="https://www.instagram.com/dra.taniaarruda" class="btn-secondary" target="_blank"><i class="fab fa-instagram"></i> Conteúdo gratuito</a>
             </div>
         </div>
@@ -685,7 +624,7 @@
         </div>
     </div>
 
-    <!-- Depoimentos Carrossel com Datas -->
+    <!-- Depoimentos Carrossel -->
     <div class="testimonials">
         <div class="section-title">
             <h3>O que nossos pacientes falam</h3>
@@ -721,15 +660,15 @@
         <div class="cta-card">
             <h4>🌿 Dê o primeiro passo</h4>
             <p>Agende sua consulta e comece sua jornada de bem-estar. Presencial em Caruaru ou online para todo Brasil.</p>
-            <a href="https://wa.me/558182424862?text=Olá%20Dra.%20Tânia,%20quero%20marcar%20minha%20consulta%20e%20cuidar%20da%20minha%20saúde%20mental%20agora." class="btn-cta"><i class="fab fa-whatsapp"></i> Quero agendar agora</a>
+            <a href="#" id="ctaWhatsAppLink" class="btn-cta whatsapp-link"><i class="fab fa-whatsapp"></i> Quero agendar agora</a>
         </div>
     </div>
 
     <div class="footer">
-        <p><strong>Dra. Tânia Arruda</strong> — Psiquiatria | Psicanálise | Medicina de Família</p>
+        <p><strong>Dra. Tânia Arruda</strong> — Psiquiatria | Psicanalista | Medicina de Família</p>
         <p>Atendimento humanizado, ético e baseado em evidências</p>
         <div style="margin: 12px 0;">
-            <a href="https://wa.me/558182424862" style="color:#DAE6E1; text-decoration: none;">WhatsApp (81) 8242-4862</a>  |  
+            <a href="#" id="footerWhatsAppLink" class="whatsapp-link" style="color:#DAE6E1; text-decoration: none;">WhatsApp (81) 8242-4862</a>  |  
             <a href="https://www.instagram.com/dra.taniaarruda" style="color:#DAE6E1; text-decoration: none;">@dra.taniaarruda</a>  |  
             <span>Caruaru/PE · Online</span>
         </div>
@@ -737,7 +676,7 @@
     </div>
 </div>
 
-<!-- Popup WhatsApp -->
+<!-- Popup WhatsApp - aparece APÓS 10 SEGUNDOS -->
 <div id="whatsappPopup" class="whatsapp-popup">
     <div class="popup-header">
         <i class="fab fa-whatsapp"></i>
@@ -745,10 +684,10 @@
         <span class="popup-close-x" id="closePopupBtn"><i class="fas fa-times"></i></span>
     </div>
     <div class="popup-body">
-        <p><strong>💬 Olá! Posso ajudar?</strong></p>
+        <p><strong>💬 Olá! Como posso ajudar?</strong></p>
         <p>Marque sua consulta e cuide da sua saúde mental com um atendimento humanizado, acolhedor e transformador. Horários flexíveis.</p>
         <div class="popup-buttons">
-            <a href="https://wa.me/558182424862?text=Olá%20Dra.%20Tânia,%20gostaria%20de%20marcar%20minha%20consulta.%20Poderia%20me%20ajudar?" class="popup-btn-wpp" target="_blank"><i class="fab fa-whatsapp"></i> Marcar consulta</a>
+            <a href="#" id="popupWhatsAppLink" class="popup-btn-wpp"><i class="fab fa-whatsapp"></i> Marcar consulta</a>
             <div class="popup-btn-close" id="closePopupBtn2">Agora não</div>
         </div>
     </div>
@@ -756,11 +695,12 @@
 
 <!-- Float WhatsApp -->
 <div class="float-wpp">
-    <a href="https://wa.me/558182424862?text=Olá%20Dra.%20Tânia,%20gostaria%20de%20informações%20sobre%20a%20consulta." target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="#" id="floatWhatsAppLink" class="whatsapp-link"><i class="fab fa-whatsapp"></i></a>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
+    // Swiper Carrossel
     const swiper = new Swiper('.mySwiper', {
         slidesPerView: 1, spaceBetween: 24, loop: true,
         autoplay: { delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true },
@@ -769,19 +709,61 @@
         breakpoints: { 768: { slidesPerView: 2, spaceBetween: 24 }, 1024: { slidesPerView: 2.5, spaceBetween: 28 } }
     });
 
+    // MENSAGEM PADRÃO PARA TODOS OS LINKS DO WHATSAPP
+    const whatsappNumber = "558182424862";
+    const defaultMessage = "Olá Dra. Tânia, gostaria de marcar minha consulta. Poderia me ajudar?";
+
+    // Função para abrir WhatsApp com a mensagem padrão
+    function openWhatsApp(event) {
+        event.preventDefault();
+        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(defaultMessage)}`;
+        window.open(url, '_blank');
+    }
+
+    // Aplicar a mesma mensagem para todos os elementos com a classe 'whatsapp-link'
+    document.querySelectorAll('.whatsapp-link').forEach(link => {
+        link.addEventListener('click', openWhatsApp);
+    });
+
+    // POPUP: aparece APÓS 10 SEGUNDOS (e não imediatamente)
     const popup = document.getElementById('whatsappPopup');
     const closeBtns = document.querySelectorAll('#closePopupBtn, #closePopupBtn2');
     
+    // Verifica se o popup já foi mostrado nesta sessão
     if (!sessionStorage.getItem('whatsappPopupShown')) {
-        setTimeout(() => popup.classList.remove('hidden-popup'), 1800);
-        sessionStorage.setItem('whatsappPopupShown', 'true');
-    } else { popup.classList.add('hidden-popup'); }
+        // Mostra o popup após 10 segundos (10000 ms)
+        setTimeout(() => {
+            popup.classList.add('show');
+            sessionStorage.setItem('whatsappPopupShown', 'true');
+        }, 10000);
+    }
     
-    function closePopup() { popup.classList.add('hidden-popup'); }
-    closeBtns.forEach(btn => btn.addEventListener('click', closePopup));
-    document.addEventListener('click', (e) => {
-        if (!popup.contains(e.target) && !popup.classList.contains('hidden-popup') && !e.target.closest('.float-wpp')) closePopup();
+    // Fechar popup
+    function closePopup() {
+        popup.classList.remove('show');
+    }
+    
+    closeBtns.forEach(btn => {
+        btn.addEventListener('click', closePopup);
     });
+    
+    // Fechar ao clicar fora do popup
+    document.addEventListener('click', function(event) {
+        if (popup.classList.contains('show') && !popup.contains(event.target) && !event.target.closest('.float-wpp')) {
+            closePopup();
+        }
+    });
+    
+    // O link do popup também deve usar a mesma mensagem padrão
+    const popupLink = document.getElementById('popupWhatsAppLink');
+    if (popupLink) {
+        popupLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(defaultMessage)}`;
+            window.open(url, '_blank');
+            closePopup();
+        });
+    }
 </script>
 </body>
 </html>
